@@ -1,0 +1,49 @@
+<link rel="stylesheet" href="/styles/userlogin.css">
+<div class="form-container">
+    <h2>Register</h2>
+    <form action="/user/register" method="POST">
+      <input type="text" id="message" value="{{{message}}}" name="message" hidden>
+      <input id="name" type="text" name="name" placeholder="Full Name"  />
+      <input id="email" type="email" name="email" placeholder="Email" />
+      <input id="password" type="password" name="password" placeholder="Password"  />
+      <input id="confirmPassword" type="password" name="confirmPassword" placeholder="Confirm Password" />
+      <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="/user/login">Login</a></p>
+  </div>
+
+  <script>
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelector('form').addEventListener('submit', formValidate)
+
+    const message = document.getElementById('message')?.value
+    if (message) {
+        swal(message)
+    }
+
+})
+
+
+
+function formValidate(e) {
+    e.preventDefault()
+    
+    const name = document.getElementById('name').value.trim()
+    const email = document.getElementById('email').value.trim()
+    const password = document.getElementById('password').value.trim()
+    const confirmPassword = document.getElementById('confirmPassword').value.trim()
+
+    if ( email === "" || password === "" || confirmPassword === "") {
+        swal("All fields are required")
+        return false
+    } else if (password !== confirmPassword) {
+        swal("Passwords do not match")
+        return false
+    }
+
+    e.target.submit()
+    return true
+}
+</script>

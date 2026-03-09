@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="/styles/adminlogin.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+<form action="/admin/login" method="POST" class="login-form">
+  <h3>Admin Login</h3>
+
+  <input type="text" id="message" value="{{{message}}}" name="message" hidden>
+
+  <label for="username">Username</label>
+  <input type="text" id="username" name="email" placeholder="Email or phone"  />
+
+  <label for="password">Password</label>
+  <input type="password" id="password" name="password" placeholder="Password"  />
+
+  <button type="submit">Log in</button>
+</form>
+
+
+
+
+
+<script>
+  const message = document.getElementById('message').value
+  if (message) {
+    swal(message)
+  }
+</script>
